@@ -11,7 +11,8 @@
             <StackPanel Margin="16">
                 <GroupBox Header="Персонализация" Padding="10" Margin="0,0,0,12">
                     <StackPanel>
-                        <TextBlock Text="Тема приложения" Margin="0,0,0,4"/>
+                        <TextBlock Text="{Binding SelectedTheme, StringFormat='Текущая тема: {0}'}" 
+                        FontSize="22" FontWeight="Bold" Margin="0,0,0,12"/>
                         <ComboBox SelectedItem="{Binding SelectedTheme}" Margin="0,0,0,12">
                             <ComboBoxItem Content="Светлая"/>
                             <ComboBoxItem Content="Тёмная"/>
@@ -38,13 +39,13 @@
                         </ComboBox>
 
                         <TextBlock Text="Размер шрифта" Margin="0,0,0,4"/>
-                        <Slider x:Name="FontSizeSlider"
-                                Minimum="10" Maximum="36" Value="14"
+                        <Slider Minimum="10" Maximum="36" 
+                                Value="{Binding FontSize}" 
                                 TickFrequency="1" IsSnapToTickEnabled="True"
                                 TickPlacement="BottomRight"/>
-                        <TextBlock Text="{Binding ElementName=FontSizeSlider, Path=Value,
-                                                  StringFormat='Текущий размер: {0:F0} pt'}"
-                                   Foreground="Gray" Margin="0,6,0,0"/>
+
+                        <TextBlock Text="{Binding FontSize, StringFormat='Текущий размер: {0:F0} pt'}"
+           Foreground="Gray" Margin="0,6,0,0"/>
                     </StackPanel>
                 </GroupBox>
             </StackPanel>
@@ -54,9 +55,8 @@
         <TabItem Header="Цветовая палитра">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="16">
-                    <TextBlock x:Name="CurrentThemeText"
-                       Text="Текущая тема: Светлая"
-                       FontSize="22" FontWeight="Bold" Margin="0,0,0,12"/>
+                    <TextBlock Text="{Binding SelectedTheme, StringFormat='Текущая тема: {0}'}"
+                        FontSize="22" FontWeight="Bold" Margin="0,0,0,12"/>
 
                     <TextBlock Text="Основные цвета" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
                     <UniformGrid Columns="5" Margin="0,0,0,16">
@@ -83,24 +83,84 @@
                     </UniformGrid>
 
                     <TextBlock Text="Оттенки основного цвета" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                    <DataGrid x:Name="PrimaryGrid" Height="220" Margin="0,0,0,16"
-                      AutoGenerateColumns="False" IsReadOnly="True"/>
+                    <DataGrid ItemsSource="{Binding PrimaryShades}" Height="220" Margin="0,0,0,16"
+                      AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Цвет" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding Brush}" Width="40" Height="20" CornerRadius="3"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="RGB" Binding="{Binding Rgb}" Width="160"/>
+                            <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
 
                     <TextBlock Text="Оттенки акцентного цвета" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                    <DataGrid x:Name="AccentGrid" Height="220" Margin="0,0,0,16"
-                      AutoGenerateColumns="False" IsReadOnly="True"/>
+                    <DataGrid ItemsSource="{Binding AccentShades}" Height="220" Margin="0,0,0,16"
+                      AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Цвет" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding Brush}" Width="40" Height="20" CornerRadius="3"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="RGB" Binding="{Binding Rgb}" Width="160"/>
+                            <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
 
                     <TextBlock Text="Оттенки цвета успеха" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                    <DataGrid x:Name="SuccessGrid" Height="220" Margin="0,0,0,16"
-                      AutoGenerateColumns="False" IsReadOnly="True"/>
+                    <DataGrid ItemsSource="{Binding SuccessShades}" Height="220" Margin="0,0,0,16"
+                      AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Цвет" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding Brush}" Width="40" Height="20" CornerRadius="3"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="RGB" Binding="{Binding Rgb}" Width="160"/>
+                            <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
 
                     <TextBlock Text="Оттенки цвета ошибки" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                    <DataGrid x:Name="ErrorGrid" Height="220" Margin="0,0,0,16"
-                      AutoGenerateColumns="False" IsReadOnly="True"/>
+                    <DataGrid ItemsSource="{Binding ErrorShades}" Height="220" Margin="0,0,0,16"
+                      AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Цвет" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding Brush}" Width="40" Height="20" CornerRadius="3"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="RGB" Binding="{Binding Rgb}" Width="160"/>
+                            <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
 
                     <TextBlock Text="Оттенки цвета информации" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
-                    <DataGrid x:Name="InfoGrid" Height="220" Margin="0,0,0,16"
-                      AutoGenerateColumns="False" IsReadOnly="True"/>
+                    <DataGrid ItemsSource="{Binding InfoShades}" Height="220" Margin="0,0,0,16"
+                      AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTemplateColumn Header="Цвет" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding Brush}" Width="40" Height="20" CornerRadius="3"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
+                            <DataGridTextColumn Header="RGB" Binding="{Binding Rgb}" Width="160"/>
+                            <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
                 </StackPanel>
             </ScrollViewer>
         </TabItem>
@@ -586,6 +646,119 @@
                         <Border DockPanel.Dock="Right" Background="{StaticResource Accent}"  Width="80"/>
                         <Border Background="{StaticResource Info}"/>
                     </DockPanel>
+
+                </StackPanel>
+            </ScrollViewer>
+        </TabItem>
+        <!-- ВКЛАДКА 5: ТАБЛИЦЫ (CRUD) -->
+        <TabItem Header="Таблицы (CRUD)">
+            <Grid Margin="16">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <!-- Панель инструментов -->
+                    <RowDefinition Height="*"/>
+                    <!-- Таблицы -->
+                </Grid.RowDefinitions>
+
+                <!-- Панель инструментов (ToolBar) -->
+                <ToolBar Grid.Row="0" Margin="0,0,0,10">
+                    <Button Content="Добавить" Command="{Binding AddCommand}"/>
+                    <Button Content="Удалить" Command="{Binding DeleteCommand}"/>
+                    <Separator/>
+                    <Button Content="Копировать" Command="{Binding CopyCommand}"/>
+                    <Button Content="Вставить" Command="{Binding PasteCommand}"/>
+                </ToolBar>
+
+                <!-- Две таблицы -->
+                <Grid Grid.Row="1">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="20"/>
+                        <!-- Отступ между таблицами -->
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Левая таблица (Источник) -->
+                    <DataGrid Grid.Column="0" 
+                              ItemsSource="{Binding SourceRows}" 
+                              SelectedItem="{Binding SelectedSourceRow}"
+                              AutoGenerateColumns="False" IsReadOnly="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Название" 
+                            Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" 
+                            Width="*"/>
+                            <DataGridTextColumn Header="Значение" 
+                            Binding="{Binding Value, UpdateSourceTrigger=PropertyChanged}" 
+                            Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+
+                    <!-- Правая таблица (Приемник) -->
+                    <DataGrid Grid.Column="2" 
+                              ItemsSource="{Binding TargetRows}" 
+                              SelectedItem="{Binding SelectedTargetRow}"
+                              AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="50"/>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Значение" Binding="{Binding Value}" Width="80"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </Grid>
+        </TabItem>
+        <!-- ВКЛАДКА 6: ТИПЫ ПРИВЯЗОК -->
+        <TabItem Header="Типы привязок">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="16">
+                    <TextBlock Text="Демонстрация работы привязок (Binding)" FontSize="22" FontWeight="Bold" Margin="0,0,0,16"/>
+
+                    <!-- 1. TwoWay (Двусторонняя привязка) -->
+                    <GroupBox Header="1. TwoWay (Двусторонняя привязка)" Margin="0,0,0,16" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Режим: Mode=TwoWay. Изменение в TextBox сразу обновляет ViewModel и другие элементы."/>
+                            <!-- Привязка с UpdateSourceTrigger=PropertyChanged обновляет данные при каждом нажатии клавиши -->
+                            <TextBox Text="{Binding DemoText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,8,0,8"/>
+                            <TextBlock Text="{Binding DemoText, StringFormat='Текст из ViewModel: {0}'}" Foreground="{StaticResource Primary}"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- 2. OneWay (Односторонняя привязка) -->
+                    <GroupBox Header="2. OneWay (Односторонняя привязка от источника к UI)" Margin="0,0,0,16" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Режим: Mode=OneWay. Источник (ViewModel) обновляет UI, но изменение в UI (если бы было) не влияет на источник."/>
+                            <!-- TextBlock не редактируется, поэтому OneWay идеально подходит -->
+                            <TextBlock Text="{Binding DemoText, Mode=OneWay, StringFormat='Этот текст всегда повторяет верхний: {0}'}" Foreground="{StaticResource Success}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- 3. OneTime (Однократная привязка) -->
+                    <GroupBox Header="3. OneTime (Однократная привязка)" Margin="0,0,0,16" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Режим: Mode=OneTime. Значение берется из ViewModel один раз при запуске и больше не обновляется."/>
+                            <TextBlock Text="{Binding OneTimeText, Mode=OneTime, StringFormat='Зафиксированное значение: {0}'}" Foreground="{StaticResource Error}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- 4. ElementName (Привязка к другому элементу) -->
+                    <GroupBox Header="4. ElementName (Привязка к другому элементу)" Margin="0,0,0,16" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Привязываемся не к ViewModel, а напрямую к Slider."/>
+                            <Slider x:Name="MySlider" Minimum="0" Maximum="100" Value="50" TickFrequency="1" IsSnapToTickEnabled="True"/>
+                            <TextBlock Text="{Binding ElementName=MySlider, Path=Value, StringFormat='Значение слайдера: {0:F0}'}" Margin="0,8,0,0"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- 5. RelativeSource (Привязка к самому себе) -->
+                    <GroupBox Header="5. RelativeSource (Привязка к самому себе)" Margin="0,0,0,16" Padding="10">
+                        <StackPanel>
+                            <TextBlock Text="Привязываемся к свойству ActualWidth самого TextBlock."/>
+                            <TextBlock x:Name="SelfText" 
+                                HorizontalAlignment="Stretch" Background="{StaticResource Accent}" Padding="5" Foreground="Black"
+                                Text="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth, StringFormat='Моя ширина: {0:F0} пикселей'}"/>        
+                        </StackPanel>
+                    </GroupBox>
 
                 </StackPanel>
             </ScrollViewer>

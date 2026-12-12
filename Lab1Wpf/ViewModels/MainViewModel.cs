@@ -1,7 +1,9 @@
-﻿using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Windows.Media;
+﻿using Lab1Wpf.Commands;
 using Lab1Wpf.Models;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.Windows.Input;
+using System.Windows.Media;
 
 namespace Lab1Wpf.ViewModels
 {
@@ -21,7 +23,20 @@ namespace Lab1Wpf.ViewModels
             get => _fontSize;
             set { _fontSize = value; OnPropertyChanged(); }
         }
+        // --- Логика для вкладки 5 (Типы привязок) ---
+        private string _demoText = "Начальный текст";
+        public string DemoText
+        {
+            get => _demoText;
+            set { _demoText = value; OnPropertyChanged(); }
+        }
 
+        private string _oneTimeText = "Зафиксировано";
+        public string OneTimeText
+        {
+            get => _oneTimeText;
+            set { _oneTimeText = value; OnPropertyChanged(); }
+        }
         // --- Логика для вкладки 2 (Оттенки) ---
         public ObservableCollection<ShadeItem> PrimaryShades { get; set; }
         public ObservableCollection<ShadeItem> AccentShades { get; set; }
@@ -29,6 +44,31 @@ namespace Lab1Wpf.ViewModels
         public ObservableCollection<ShadeItem> ErrorShades { get; set; }
         public ObservableCollection<ShadeItem> InfoShades { get; set; }
 
+        // --- Логика для вкладки 3 (Таблицы CRUD) ---
+        public ObservableCollection<SampleRow> SourceRows { get; set; }
+        public ObservableCollection<SampleRow> TargetRows { get; set; }
+
+        private SampleRow _selectedSourceRow;
+        public SampleRow SelectedSourceRow
+        {
+            get => _selectedSourceRow;
+            set { _selectedSourceRow = value; OnPropertyChanged(); }
+        }
+
+        private SampleRow _selectedTargetRow;
+        public SampleRow SelectedTargetRow
+        {
+            get => _selectedTargetRow;
+            set { _selectedTargetRow = value; OnPropertyChanged(); }
+        }
+
+        private SampleRow _clipboardRow;
+
+        // Команды
+        public ICommand AddCommand { get; }
+        public ICommand DeleteCommand { get; }
+        public ICommand CopyCommand { get; }
+        public ICommand PasteCommand { get; }
         public MainViewModel()
         {
             // Заполняем таблицы при старте
@@ -37,6 +77,52 @@ namespace Lab1Wpf.ViewModels
             SuccessShades = GenerateShades("#4CAF50", "Success");
             ErrorShades = GenerateShades("#F44336", "Error");
             InfoShades = GenerateShades("#2196F3", "Info");
+            // Инициализация таблиц для CRUD
+            SourceRows = new ObservableCollection<SampleRow>
+            {
+                new SampleRow { Id = 1, Name = "Строка 1", Value = 10 },
+                new SampleRow { Id = 2, Name = "Строка 2", Value = 20 }
+            };
+            TargetRows = new ObservableCollection<SampleRow>();
+
+            // Настройка команд
+            AddCommand = new RelayCommand(_ =>
+            {
+                int newId = SourceRows.Count > 0 ? SourceRows[SourceRows.Count - 1].Id + 1 : 1;
+                SourceRows.Add(new SampleRow { Id = newId, Name = "Новая", Value = 0 });
+            });
+
+            DeleteCommand = new RelayCommand(_ =>
+            {
+                if (SelectedSourceRow != null)
+                    SourceRows.Remove(SelectedSourceRow);
+            });
+
+            CopyCommand = new RelayCommand(_ =>
+            {
+                if (SelectedSourceRow != null)
+                {
+                    _clipboardRow = new SampleRow
+                    {
+                        Id = SelectedSourceRow.Id,
+                        Name = SelectedSourceRow.Name,
+                        Value = SelectedSourceRow.Value
+                    };
+                }
+            });
+
+            PasteCommand = new RelayCommand(_ =>
+            {
+                if (_clipboardRow != null)
+                {
+                    TargetRows.Add(new SampleRow
+                    {
+                        Id = _clipboardRow.Id,
+                        Name = _clipboardRow.Name,
+                        Value = _clipboardRow.Value
+                    });
+                }
+            });
         }
 
         // --- Вспомогательные методы (Лр1) ---
@@ -67,5 +153,6 @@ namespace Lab1Wpf.ViewModels
                 (byte)(a.G * (1 - t) + b.G * t),
                 (byte)(a.B * (1 - t) + b.B * t));
         }
+
     }
 }
