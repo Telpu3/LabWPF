@@ -4,7 +4,9 @@
         Title="Лабораторная работа 1 — WPF" Height="800" Width="1200"
         WindowStartupLocation="CenterScreen">
 
-    <TabControl Margin="8">
+    <TabControl Margin="8"
+        FontFamily="{Binding SelectedFont}"
+        FontSize="{Binding FontSize}">
 
         <!-- ВКЛАДКА 1: ОСНОВНОЕ-->
         <TabItem Header="Основное">
@@ -31,7 +33,7 @@
                 <GroupBox Header="Шрифты" Padding="10">
                     <StackPanel>
                         <TextBlock Text="Шрифт" Margin="0,0,0,4"/>
-                        <ComboBox SelectedIndex="0" Margin="0,0,0,12">
+                        <ComboBox SelectedItem="{Binding SelectedFont}" Margin="0,0,0,12">
                             <ComboBoxItem Content="Segoe UI"/>
                             <ComboBoxItem Content="Arial"/>
                             <ComboBoxItem Content="Times New Roman"/>

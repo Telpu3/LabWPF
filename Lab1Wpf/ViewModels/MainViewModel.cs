@@ -23,6 +23,12 @@ namespace Lab1Wpf.ViewModels
             get => _fontSize;
             set { _fontSize = value; OnPropertyChanged(); }
         }
+        private string _selectedFont = "Segoe UI";
+        public string SelectedFont
+        {
+            get => _selectedFont;
+            set { _selectedFont = value; OnPropertyChanged(); }
+        }
         // --- Логика для вкладки 5 (Типы привязок) ---
         private string _demoText = "Начальный текст";
         public string DemoText
