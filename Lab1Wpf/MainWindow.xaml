@@ -58,7 +58,7 @@
                     <TextBlock Text="{Binding SelectedTheme, StringFormat='Текущая тема: {0}'}"
                         FontSize="22" FontWeight="Bold" Margin="0,0,0,12"/>
 
-                    <TextBlock Text="Основные цвета" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock Text="Основные цвета" Style="{StaticResource HeaderText}"/>
                     <UniformGrid Columns="5" Margin="0,0,0,16">
                         <Border Background="{StaticResource Primary}" Height="60" Margin="4" CornerRadius="6">
                             <TextBlock Text="Основной" Foreground="White"
@@ -82,7 +82,7 @@
                         </Border>
                     </UniformGrid>
 
-                    <TextBlock Text="Оттенки основного цвета" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock Text="Оттенки основного цвета" Style="{StaticResource HeaderText}"/>
                     <DataGrid ItemsSource="{Binding PrimaryShades}" Height="220" Margin="0,0,0,16"
                       AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
@@ -98,7 +98,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <TextBlock Text="Оттенки акцентного цвета" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock Text="Оттенки акцентного цвета" Style="{StaticResource HeaderText}"/>
                     <DataGrid ItemsSource="{Binding AccentShades}" Height="220" Margin="0,0,0,16"
                       AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
@@ -114,7 +114,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <TextBlock Text="Оттенки цвета успеха" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock Text="Оттенки цвета успеха" Style="{StaticResource HeaderText}"/>
                     <DataGrid ItemsSource="{Binding SuccessShades}" Height="220" Margin="0,0,0,16"
                       AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
@@ -130,7 +130,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <TextBlock Text="Оттенки цвета ошибки" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock Text="Оттенки цвета ошибки" Style="{StaticResource HeaderText}"/>
                     <DataGrid ItemsSource="{Binding ErrorShades}" Height="220" Margin="0,0,0,16"
                       AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
@@ -146,7 +146,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <TextBlock Text="Оттенки цвета информации" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,6"/>
+                    <TextBlock Text="Оттенки цвета информации" Style="{StaticResource HeaderText}"/>
                     <DataGrid ItemsSource="{Binding InfoShades}" Height="220" Margin="0,0,0,16"
                       AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
@@ -593,21 +593,21 @@
             <ScrollViewer VerticalScrollBarVisibility="Auto">
                 <StackPanel Margin="16">
 
-                    <TextBlock Text="StackPanel (вертикальный)" FontSize="17" FontWeight="SemiBold"/>
+                    <TextBlock Text="StackPanel (вертикальный)" Style="{StaticResource HeaderText}"/>
                     <StackPanel Margin="0,4,0,12">
                         <Border Background="{StaticResource Primary}" Height="30" Margin="2"/>
                         <Border Background="{StaticResource Accent}"  Height="30" Margin="2"/>
                         <Border Background="{StaticResource Info}"    Height="30" Margin="2"/>
                     </StackPanel>
 
-                    <TextBlock Text="StackPanel (горизонтальный)" FontSize="17" FontWeight="SemiBold"/>
+                    <TextBlock Text="StackPanel (горизонтальный)" Style="{StaticResource HeaderText}"/>
                     <StackPanel Orientation="Horizontal" Margin="0,4,0,12">
                         <Border Background="{StaticResource Primary}" Width="80" Height="40" Margin="2"/>
                         <Border Background="{StaticResource Accent}"  Width="80" Height="40" Margin="2"/>
                         <Border Background="{StaticResource Info}"    Width="80" Height="40" Margin="2"/>
                     </StackPanel>
 
-                    <TextBlock Text="WrapPanel" FontSize="17" FontWeight="SemiBold"/>
+                    <TextBlock Text="WrapPanel" Style="{StaticResource HeaderText}"/>
                     <WrapPanel Margin="0,4,0,12">
                         <Border Background="{StaticResource Primary}" Width="100" Height="40" Margin="2"/>
                         <Border Background="{StaticResource Accent}"  Width="100" Height="40" Margin="2"/>
@@ -617,7 +617,7 @@
                         <Border Background="{StaticResource Primary}" Width="100" Height="40" Margin="2"/>
                     </WrapPanel>
 
-                    <TextBlock Text="Grid (2×2)" FontSize="17" FontWeight="SemiBold"/>
+                    <TextBlock Text="Grid (2×2)" Style="{StaticResource HeaderText}"/>
                     <Grid Margin="0,4,0,12" Height="120">
                         <Grid.RowDefinitions>
                             <RowDefinition/>
@@ -633,14 +633,14 @@
                         <Border Grid.Row="1" Grid.Column="1" Background="{StaticResource Error}"   Margin="2"/>
                     </Grid>
 
-                    <TextBlock Text="UniformGrid (3 колонки)" FontSize="17" FontWeight="SemiBold"/>
+                    <TextBlock Text="UniformGrid (3 колонки)" Style="{StaticResource HeaderText}"/>
                     <UniformGrid Columns="3" Height="60" Margin="0,4,0,12">
                         <Border Background="{StaticResource Primary}" Margin="2"/>
                         <Border Background="{StaticResource Accent}"  Margin="2"/>
                         <Border Background="{StaticResource Success}" Margin="2"/>
                     </UniformGrid>
 
-                    <TextBlock Text="DockPanel" FontSize="17" FontWeight="SemiBold"/>
+                    <TextBlock Text="DockPanel" Style="{StaticResource HeaderText}"/>
                     <DockPanel Height="80" Margin="0,4,0,12">
                         <Border DockPanel.Dock="Left"  Background="{StaticResource Primary}" Width="80"/>
                         <Border DockPanel.Dock="Right" Background="{StaticResource Accent}"  Width="80"/>
@@ -657,7 +657,6 @@
                     <RowDefinition Height="Auto"/>
                     <!-- Панель инструментов -->
                     <RowDefinition Height="*"/>
-                    <!-- Таблицы -->
                 </Grid.RowDefinitions>
 
                 <!-- Панель инструментов (ToolBar) -->
@@ -719,7 +718,7 @@
                         <StackPanel>
                             <TextBlock Text="Режим: Mode=TwoWay. Изменение в TextBox сразу обновляет ViewModel и другие элементы."/>
                             <!-- Привязка с UpdateSourceTrigger=PropertyChanged обновляет данные при каждом нажатии клавиши -->
-                            <TextBox Text="{Binding DemoText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0,8,0,8"/>
+                            <TextBox Text="{Binding DemoText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
                             <TextBlock Text="{Binding DemoText, StringFormat='Текст из ViewModel: {0}'}" Foreground="{StaticResource Primary}"/>
                         </StackPanel>
                     </GroupBox>
@@ -756,10 +755,9 @@
                             <TextBlock Text="Привязываемся к свойству ActualWidth самого TextBlock."/>
                             <TextBlock x:Name="SelfText" 
                                 HorizontalAlignment="Stretch" Background="{StaticResource Accent}" Padding="5" Foreground="Black"
-                                Text="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth, StringFormat='Моя ширина: {0:F0} пикселей'}"/>        
+                                Text="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth, StringFormat='Моя ширина: {0:F0} пикселей'}"/>
                         </StackPanel>
                     </GroupBox>
-
                 </StackPanel>
             </ScrollViewer>
         </TabItem>
