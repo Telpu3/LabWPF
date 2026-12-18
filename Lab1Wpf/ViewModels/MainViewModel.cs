@@ -2,6 +2,7 @@
 using Lab1Wpf.Models;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 
@@ -11,20 +12,14 @@ namespace Lab1Wpf.ViewModels
     {
         // --- Логика для вкладки 1 (Настройки) ---
         private string _selectedTheme = "Светлая";
-        public string SelectedTheme
-        {
-            get => _selectedTheme;
-            set { _selectedTheme = value; OnPropertyChanged(); }
-        }
-
         private double _fontSize = 14;
         public double FontSize
         {
             get => _fontSize;
             set { _fontSize = value; OnPropertyChanged(); }
         }
-        private string _selectedFont = "Segoe UI";
-        public string SelectedFont
+        private FontFamily _selectedFont = new FontFamily("Segoe UI");
+        public FontFamily SelectedFont
         {
             get => _selectedFont;
             set { _selectedFont = value; OnPropertyChanged(); }
@@ -159,6 +154,30 @@ namespace Lab1Wpf.ViewModels
                 (byte)(a.G * (1 - t) + b.G * t),
                 (byte)(a.B * (1 - t) + b.B * t));
         }
+        public string SelectedTheme
+        {
+            get => _selectedTheme;
+            set
+            {
+                _selectedTheme = value;
+                OnPropertyChanged();
+                ApplyTheme();
+            }
+        }
 
+        private void ApplyTheme()
+        {
+            var themeUri = _selectedTheme == "Тёмная"
+                ? new Uri("Resources/ThemeDark.xaml", UriKind.Relative)
+                : new Uri("Resources/ThemeLight.xaml", UriKind.Relative);
+
+            var themeDict = new ResourceDictionary { Source = themeUri };
+            var stylesDict = new ResourceDictionary { Source = new Uri("Resources/Styles.xaml", UriKind.Relative) };
+
+            var merged = Application.Current.Resources.MergedDictionaries;
+            merged.Clear();
+            merged.Add(themeDict);
+            merged.Add(stylesDict);
+        }
     }
 }

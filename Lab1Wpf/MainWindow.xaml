@@ -2,27 +2,42 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="Лабораторная работа 1 — WPF" Height="800" Width="1200"
-        WindowStartupLocation="CenterScreen">
-
-    <TabControl Margin="8"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource AppBackground}"
+        Foreground="{DynamicResource AppForeground}"
         FontFamily="{Binding SelectedFont}"
         FontSize="{Binding FontSize}">
 
+    <TabControl Margin="8"
+            Background="{DynamicResource AppBackground}">
         <!-- ВКЛАДКА 1: ОСНОВНОЕ-->
-        <TabItem Header="Основное">
-            <StackPanel Margin="16">
+        <TabItem Header="Основное" Foreground="Black">
+            <StackPanel Margin="16" Background="{DynamicResource AppBackground}">
                 <GroupBox Header="Персонализация" Padding="10" Margin="0,0,0,12">
                     <StackPanel>
                         <TextBlock Text="{Binding SelectedTheme, StringFormat='Текущая тема: {0}'}" 
                         FontSize="22" FontWeight="Bold" Margin="0,0,0,12"/>
-                        <ComboBox SelectedItem="{Binding SelectedTheme}" Margin="0,0,0,12">
+                        <ComboBox SelectedValue="{Binding SelectedTheme}" SelectedValuePath="Content"
+                            Foreground="Black" Margin="0,0,0,12">
+                            <ComboBox.ItemContainerStyle>
+                                <Style TargetType="ComboBoxItem">
+                                    <Setter Property="Foreground" Value="Black"/>
+                                    <Setter Property="Background" Value="White"/>
+                                </Style>
+                            </ComboBox.ItemContainerStyle>
                             <ComboBoxItem Content="Светлая"/>
                             <ComboBoxItem Content="Тёмная"/>
                             <ComboBoxItem Content="Системная"/>
                         </ComboBox>
 
                         <TextBlock Text="Язык приложения" Margin="0,0,0,4"/>
-                        <ComboBox SelectedIndex="0">
+                        <ComboBox SelectedIndex="0" Foreground="Black">
+                            <ComboBox.ItemContainerStyle>
+                                <Style TargetType="ComboBoxItem">
+                                    <Setter Property="Foreground" Value="Black"/>
+                                    <Setter Property="Background" Value="White"/>
+                                </Style>
+                            </ComboBox.ItemContainerStyle>
                             <ComboBoxItem Content="Русский"/>
                             <ComboBoxItem Content="English"/>
                             <ComboBoxItem Content="Deutsch"/>
@@ -31,13 +46,19 @@
                 </GroupBox>
 
                 <GroupBox Header="Шрифты" Padding="10">
-                    <StackPanel>
+                    <StackPanel Background="{DynamicResource AppBackground}">
                         <TextBlock Text="Шрифт" Margin="0,0,0,4"/>
-                        <ComboBox SelectedItem="{Binding SelectedFont}" Margin="0,0,0,12">
-                            <ComboBoxItem Content="Segoe UI"/>
-                            <ComboBoxItem Content="Arial"/>
-                            <ComboBoxItem Content="Times New Roman"/>
-                            <ComboBoxItem Content="Consolas"/>
+                        <ComboBox SelectedItem="{Binding SelectedFont}" Foreground="Black" Margin="0,0,0,12">
+                            <ComboBox.ItemContainerStyle>
+                                <Style TargetType="ComboBoxItem">
+                                    <Setter Property="Foreground" Value="Black"/>
+                                    <Setter Property="Background" Value="White"/>
+                                </Style>
+                            </ComboBox.ItemContainerStyle>
+                            <FontFamily>Segoe UI</FontFamily>
+                            <FontFamily>Arial</FontFamily>
+                            <FontFamily>Times New Roman</FontFamily>
+                            <FontFamily>Consolas</FontFamily>
                         </ComboBox>
 
                         <TextBlock Text="Размер шрифта" Margin="0,0,0,4"/>
@@ -54,37 +75,37 @@
         </TabItem>
 
         <!-- ЦВЕТОВАЯ ПАЛИТРА-->
-        <TabItem Header="Цветовая палитра">
+        <TabItem Header="Цветовая палитра" Foreground="Black">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel Margin="16">
+                <StackPanel Margin="16" Background="{DynamicResource AppBackground}">
                     <TextBlock Text="{Binding SelectedTheme, StringFormat='Текущая тема: {0}'}"
                         FontSize="22" FontWeight="Bold" Margin="0,0,0,12"/>
 
-                    <TextBlock Text="Основные цвета" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="Основные цвета" Style="{DynamicResource HeaderText}"/>
                     <UniformGrid Columns="5" Margin="0,0,0,16">
-                        <Border Background="{StaticResource Primary}" Height="60" Margin="4" CornerRadius="6">
+                        <Border Background="{DynamicResource Primary}" Height="60" Margin="4" CornerRadius="6">
                             <TextBlock Text="Основной" Foreground="White"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
-                        <Border Background="{StaticResource Accent}" Height="60" Margin="4" CornerRadius="6">
+                        <Border Background="{DynamicResource Accent}" Height="60" Margin="4" CornerRadius="6">
                             <TextBlock Text="Акцентный" Foreground="Black"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
-                        <Border Background="{StaticResource Success}" Height="60" Margin="4" CornerRadius="6">
+                        <Border Background="{DynamicResource Success}" Height="60" Margin="4" CornerRadius="6">
                             <TextBlock Text="Успех" Foreground="White"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
-                        <Border Background="{StaticResource Error}" Height="60" Margin="4" CornerRadius="6">
+                        <Border Background="{DynamicResource Error}" Height="60" Margin="4" CornerRadius="6">
                             <TextBlock Text="Ошибка" Foreground="White"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
-                        <Border Background="{StaticResource Info}" Height="60" Margin="4" CornerRadius="6">
+                        <Border Background="{DynamicResource Info}" Height="60" Margin="4" CornerRadius="6">
                             <TextBlock Text="Информация" Foreground="White"
                                HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>
                     </UniformGrid>
 
-                    <TextBlock Text="Оттенки основного цвета" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="Оттенки основного цвета" Style="{DynamicResource HeaderText}"/>
                     <DataGrid ItemsSource="{Binding PrimaryShades}" Height="220" Margin="0,0,0,16"
                       AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
@@ -100,7 +121,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <TextBlock Text="Оттенки акцентного цвета" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="Оттенки акцентного цвета" Style="{DynamicResource HeaderText}"/>
                     <DataGrid ItemsSource="{Binding AccentShades}" Height="220" Margin="0,0,0,16"
                       AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
@@ -116,7 +137,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <TextBlock Text="Оттенки цвета успеха" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="Оттенки цвета успеха" Style="{DynamicResource HeaderText}"/>
                     <DataGrid ItemsSource="{Binding SuccessShades}" Height="220" Margin="0,0,0,16"
                       AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
@@ -132,7 +153,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <TextBlock Text="Оттенки цвета ошибки" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="Оттенки цвета ошибки" Style="{DynamicResource HeaderText}"/>
                     <DataGrid ItemsSource="{Binding ErrorShades}" Height="220" Margin="0,0,0,16"
                       AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
@@ -148,7 +169,7 @@
                         </DataGrid.Columns>
                     </DataGrid>
 
-                    <TextBlock Text="Оттенки цвета информации" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="Оттенки цвета информации" Style="{DynamicResource HeaderText}"/>
                     <DataGrid ItemsSource="{Binding InfoShades}" Height="220" Margin="0,0,0,16"
                       AutoGenerateColumns="False" IsReadOnly="True">
                         <DataGrid.Columns>
@@ -168,50 +189,50 @@
         </TabItem>
 
         <!-- ВКЛАДКА 3: ЭЛЕМЕНТЫ УПРАВЛЕНИЯ-->
-        <TabItem Header="Элементы управления">
+        <TabItem Header="Элементы управления" Foreground="Black">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel Margin="16">
+                <StackPanel Margin="16" Background="{DynamicResource AppBackground}">
                     <!-- Кнопки: обычные, пиктограммы, переключатели — в 5 цветах -->
                     <Expander Header="Кнопки" IsExpanded="True" Margin="0,4">
                         <StackPanel Margin="8">
                             <TextBlock Text="Основной" FontWeight="SemiBold"/>
                             <WrapPanel Margin="0,0,0,8">
-                                <Button Content="Обычная" Width="100" Margin="4"/>
-                                <Button Content="★ С иконкой" Width="120" Margin="4"/>
-                                <ToggleButton Content="Переключатель" Width="130" Margin="4"/>
-                                <Button Content="Основная" Background="{StaticResource Primary}" Foreground="White" Width="100" Margin="4"/>
+                                <Button Content="Обычная" Width="100" Margin="4" Foreground="Black"/>
+                                <Button Content="★ С иконкой" Width="120" Margin="4" Foreground="Black"/>
+                                <ToggleButton Content="Переключатель" Width="130" Margin="4" Foreground="Black"/>
+                                <Button Content="Основная" Background="{DynamicResource Primary}" Foreground="White" Width="100" Margin="4"/>
                             </WrapPanel>
 
                             <TextBlock Text="Акцентный" FontWeight="SemiBold"/>
                             <WrapPanel Margin="0,0,0,8">
-                                <Button Content="Обычная" Width="100" Margin="4"/>
-                                <Button Content="★ С иконкой" Width="120" Margin="4"/>
-                                <ToggleButton Content="Переключатель" Width="130" Margin="4"/>
-                                <Button Content="Акцентная" Background="{StaticResource Accent}" Width="100" Margin="4"/>
+                                <Button Content="Обычная" Width="100" Margin="4" Foreground="Black"/>
+                                <Button Content="★ С иконкой" Width="120" Margin="4" Foreground="Black"/>
+                                <ToggleButton Content="Переключатель" Width="130" Margin="4" Foreground="Black"/>
+                                <Button Content="Акцентная" Background="{DynamicResource Accent}" Foreground="Black" Width="100" Margin="4"/>
                             </WrapPanel>
 
                             <TextBlock Text="Успех" FontWeight="SemiBold"/>
                             <WrapPanel Margin="0,0,0,8">
-                                <Button Content="Обычная" Width="100" Margin="4"/>
-                                <Button Content="★ С иконкой" Width="120" Margin="4"/>
-                                <ToggleButton Content="Переключатель" Width="130" Margin="4"/>
-                                <Button Content="Успех" Background="{StaticResource Success}" Foreground="White" Width="100" Margin="4"/>
+                                <Button Content="Обычная" Width="100" Margin="4" Foreground="Black"/>
+                                <Button Content="★ С иконкой" Width="120" Margin="4" Foreground="Black"/>
+                                <ToggleButton Content="Переключатель" Width="130" Margin="4" Foreground="Black"/>
+                                <Button Content="Успех" Background="{DynamicResource Success}" Foreground="White" Width="100" Margin="4"/>
                             </WrapPanel>
 
                             <TextBlock Text="Ошибка" FontWeight="SemiBold"/>
                             <WrapPanel Margin="0,0,0,8">
-                                <Button Content="Обычная" Width="100" Margin="4"/>
-                                <Button Content="★ С иконкой" Width="120" Margin="4"/>
-                                <ToggleButton Content="Переключатель" Width="130" Margin="4"/>
-                                <Button Content="Ошибка" Background="{StaticResource Error}" Foreground="White" Width="100" Margin="4"/>
+                                <Button Content="Обычная" Width="100" Margin="4" Foreground="Black"/>
+                                <Button Content="★ С иконкой" Width="120" Margin="4" Foreground="Black"/>
+                                <ToggleButton Content="Переключатель" Width="130" Margin="4" Foreground="Black"/>
+                                <Button Content="Ошибка" Background="{DynamicResource Error}" Foreground="White" Width="100" Margin="4"/>
                             </WrapPanel>
 
                             <TextBlock Text="Информация" FontWeight="SemiBold"/>
                             <WrapPanel>
-                                <Button Content="Обычная" Width="100" Margin="4"/>
-                                <Button Content="★ С иконкой" Width="120" Margin="4"/>
-                                <ToggleButton Content="Переключатель" Width="130" Margin="4"/>
-                                <Button Content="Инфо" Background="{StaticResource Info}" Foreground="White" Width="100" Margin="4"/>
+                                <Button Content="Обычная" Width="100" Margin="4" Foreground="Black"/>
+                                <Button Content="★ С иконкой" Width="120" Margin="4" Foreground="Black"/>
+                                <ToggleButton Content="Переключатель" Width="130" Margin="4" Foreground="Black"/>
+                                <Button Content="Инфо" Background="{DynamicResource Info}" Foreground="White" Width="100" Margin="4"/>
                             </WrapPanel>
                         </StackPanel>
                     </Expander>
@@ -227,23 +248,23 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Margin="4">
                                     <TextBlock Text="ListBox"/>
-                                    <ListBox Height="80" BorderBrush="{StaticResource Primary}" BorderThickness="2">
+                                    <ListBox Height="80" BorderBrush="{DynamicResource Primary}" BorderThickness="2">
                                         <ListBoxItem Content="Элемент 1"/>
                                         <ListBoxItem Content="Элемент 2"/>
                                     </ListBox>
                                     <TextBlock Text="ComboBox" Margin="0,8,0,0"/>
-                                    <ComboBox SelectedIndex="0" BorderBrush="{StaticResource Primary}" BorderThickness="2">
+                                    <ComboBox SelectedIndex="0" BorderBrush="{DynamicResource Primary}" BorderThickness="2">
                                         <ComboBoxItem Content="Вариант A"/>
                                         <ComboBoxItem Content="Вариант B"/>
                                     </ComboBox>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Margin="4">
                                     <TextBlock Text="TextBox"/>
-                                    <TextBox Text="Обычный текст" BorderBrush="{StaticResource Primary}" BorderThickness="2" Margin="0,0,0,8"/>
+                                    <TextBox Text="Обычный текст" BorderBrush="{DynamicResource Primary}" BorderThickness="2" Margin="0,0,0,8"/>
                                     <TextBlock Text="PasswordBox"/>
-                                    <PasswordBox Password="12345" BorderBrush="{StaticResource Primary}" BorderThickness="2" Margin="0,0,0,8"/>
+                                    <PasswordBox Password="12345" BorderBrush="{DynamicResource Primary}" BorderThickness="2" Margin="0,0,0,8"/>
                                     <TextBlock Text="RichTextBox"/>
-                                    <RichTextBox Height="60" BorderBrush="{StaticResource Primary}" BorderThickness="2">
+                                    <RichTextBox Height="60" BorderBrush="{DynamicResource Primary}" BorderThickness="2">
                                         <FlowDocument>
                                             <Paragraph>Текст</Paragraph>
                                         </FlowDocument>
@@ -260,23 +281,23 @@
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Margin="4">
                                     <TextBlock Text="ListBox"/>
-                                    <ListBox Height="80" BorderBrush="{StaticResource Accent}" BorderThickness="2">
+                                    <ListBox Height="80" BorderBrush="{DynamicResource Accent}" BorderThickness="2">
                                         <ListBoxItem Content="Элемент 1"/>
                                         <ListBoxItem Content="Элемент 2"/>
                                     </ListBox>
                                     <TextBlock Text="ComboBox" Margin="0,8,0,0"/>
-                                    <ComboBox SelectedIndex="0" BorderBrush="{StaticResource Accent}" BorderThickness="2">
+                                    <ComboBox SelectedIndex="0" BorderBrush="{DynamicResource Accent}" BorderThickness="2">
                                         <ComboBoxItem Content="Вариант A"/>
                                         <ComboBoxItem Content="Вариант B"/>
                                     </ComboBox>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Margin="4">
                                     <TextBlock Text="TextBox"/>
-                                    <TextBox Text="Обычный текст" BorderBrush="{StaticResource Accent}" BorderThickness="2" Margin="0,0,0,8"/>
+                                    <TextBox Text="Обычный текст" BorderBrush="{DynamicResource Accent}" BorderThickness="2" Margin="0,0,0,8"/>
                                     <TextBlock Text="PasswordBox"/>
-                                    <PasswordBox Password="12345" BorderBrush="{StaticResource Accent}" BorderThickness="2" Margin="0,0,0,8"/>
+                                    <PasswordBox Password="12345" BorderBrush="{DynamicResource Accent}" BorderThickness="2" Margin="0,0,0,8"/>
                                     <TextBlock Text="RichTextBox"/>
-                                    <RichTextBox Height="60" BorderBrush="{StaticResource Accent}" BorderThickness="2">
+                                    <RichTextBox Height="60" BorderBrush="{DynamicResource Accent}" BorderThickness="2">
                                         <FlowDocument>
                                             <Paragraph>Текст</Paragraph>
                                         </FlowDocument>
@@ -291,19 +312,19 @@
                                     <ColumnDefinition/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Margin="4">
-                                    <ListBox Height="80" BorderBrush="{StaticResource Success}" BorderThickness="2">
+                                    <ListBox Height="80" BorderBrush="{DynamicResource Success}" BorderThickness="2">
                                         <ListBoxItem Content="Элемент 1"/>
                                         <ListBoxItem Content="Элемент 2"/>
                                     </ListBox>
-                                    <ComboBox SelectedIndex="0" Margin="0,8,0,0" BorderBrush="{StaticResource Success}" BorderThickness="2">
+                                    <ComboBox SelectedIndex="0" Margin="0,8,0,0" BorderBrush="{DynamicResource Success}" BorderThickness="2">
                                         <ComboBoxItem Content="Вариант A"/>
                                         <ComboBoxItem Content="Вариант B"/>
                                     </ComboBox>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Margin="4">
-                                    <TextBox Text="Обычный текст" BorderBrush="{StaticResource Success}" BorderThickness="2" Margin="0,0,0,8"/>
-                                    <PasswordBox Password="12345" BorderBrush="{StaticResource Success}" BorderThickness="2" Margin="0,0,0,8"/>
-                                    <RichTextBox Height="60" BorderBrush="{StaticResource Success}" BorderThickness="2">
+                                    <TextBox Text="Обычный текст" BorderBrush="{DynamicResource Success}" BorderThickness="2" Margin="0,0,0,8"/>
+                                    <PasswordBox Password="12345" BorderBrush="{DynamicResource Success}" BorderThickness="2" Margin="0,0,0,8"/>
+                                    <RichTextBox Height="60" BorderBrush="{DynamicResource Success}" BorderThickness="2">
                                         <FlowDocument>
                                             <Paragraph>Текст</Paragraph>
                                         </FlowDocument>
@@ -318,19 +339,19 @@
                                     <ColumnDefinition/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Margin="4">
-                                    <ListBox Height="80" BorderBrush="{StaticResource Error}" BorderThickness="2">
+                                    <ListBox Height="80" BorderBrush="{DynamicResource Error}" BorderThickness="2">
                                         <ListBoxItem Content="Элемент 1"/>
                                         <ListBoxItem Content="Элемент 2"/>
                                     </ListBox>
-                                    <ComboBox SelectedIndex="0" Margin="0,8,0,0" BorderBrush="{StaticResource Error}" BorderThickness="2">
+                                    <ComboBox SelectedIndex="0" Margin="0,8,0,0" BorderBrush="{DynamicResource Error}" BorderThickness="2">
                                         <ComboBoxItem Content="Вариант A"/>
                                         <ComboBoxItem Content="Вариант B"/>
                                     </ComboBox>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Margin="4">
-                                    <TextBox Text="Обычный текст" BorderBrush="{StaticResource Error}" BorderThickness="2" Margin="0,0,0,8"/>
-                                    <PasswordBox Password="12345" BorderBrush="{StaticResource Error}" BorderThickness="2" Margin="0,0,0,8"/>
-                                    <RichTextBox Height="60" BorderBrush="{StaticResource Error}" BorderThickness="2">
+                                    <TextBox Text="Обычный текст" BorderBrush="{DynamicResource Error}" BorderThickness="2" Margin="0,0,0,8"/>
+                                    <PasswordBox Password="12345" BorderBrush="{DynamicResource Error}" BorderThickness="2" Margin="0,0,0,8"/>
+                                    <RichTextBox Height="60" BorderBrush="{DynamicResource Error}" BorderThickness="2">
                                         <FlowDocument>
                                             <Paragraph>Текст</Paragraph>
                                         </FlowDocument>
@@ -345,19 +366,19 @@
                                     <ColumnDefinition/>
                                 </Grid.ColumnDefinitions>
                                 <StackPanel Grid.Column="0" Margin="4">
-                                    <ListBox Height="80" BorderBrush="{StaticResource Info}" BorderThickness="2">
+                                    <ListBox Height="80" BorderBrush="{DynamicResource Info}" BorderThickness="2">
                                         <ListBoxItem Content="Элемент 1"/>
                                         <ListBoxItem Content="Элемент 2"/>
                                     </ListBox>
-                                    <ComboBox SelectedIndex="0" Margin="0,8,0,0" BorderBrush="{StaticResource Info}" BorderThickness="2">
+                                    <ComboBox SelectedIndex="0" Margin="0,8,0,0" BorderBrush="{DynamicResource Info}" BorderThickness="2">
                                         <ComboBoxItem Content="Вариант A"/>
                                         <ComboBoxItem Content="Вариант B"/>
                                     </ComboBox>
                                 </StackPanel>
                                 <StackPanel Grid.Column="1" Margin="4">
-                                    <TextBox Text="Обычный текст" BorderBrush="{StaticResource Info}" BorderThickness="2" Margin="0,0,0,8"/>
-                                    <PasswordBox Password="12345" BorderBrush="{StaticResource Info}" BorderThickness="2" Margin="0,0,0,8"/>
-                                    <RichTextBox Height="60" BorderBrush="{StaticResource Info}" BorderThickness="2">
+                                    <TextBox Text="Обычный текст" BorderBrush="{DynamicResource Info}" BorderThickness="2" Margin="0,0,0,8"/>
+                                    <PasswordBox Password="12345" BorderBrush="{DynamicResource Info}" BorderThickness="2" Margin="0,0,0,8"/>
+                                    <RichTextBox Height="60" BorderBrush="{DynamicResource Info}" BorderThickness="2">
                                         <FlowDocument>
                                             <Paragraph>Текст</Paragraph>
                                         </FlowDocument>
@@ -370,40 +391,40 @@
                     <!--TextBlock, Label — заголовки 1-3, обычный текст, подпись -->
                     <Expander Header="TextBlock, Label" Margin="0,4">
                         <StackPanel Margin="8">
-                            <TextBlock Text="Основной" FontWeight="SemiBold" Foreground="{StaticResource Primary}"/>
-                            <TextBlock Text="Заголовок 1" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Primary}"/>
-                            <TextBlock Text="Заголовок 2" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Primary}"/>
-                            <TextBlock Text="Заголовок 3" FontSize="14" FontWeight="Medium" Foreground="{StaticResource Primary}"/>
-                            <TextBlock Text="Обычный текст" Foreground="{StaticResource Primary}"/>
-                            <Label Content="Подпись (Label)" Foreground="{StaticResource Primary}"/>
+                            <TextBlock Text="Основной" FontWeight="SemiBold" Foreground="{DynamicResource Primary}"/>
+                            <TextBlock Text="Заголовок 1" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Primary}"/>
+                            <TextBlock Text="Заголовок 2" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource Primary}"/>
+                            <TextBlock Text="Заголовок 3" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource Primary}"/>
+                            <TextBlock Text="Обычный текст" Foreground="{DynamicResource Primary}"/>
+                            <Label Content="Подпись (Label)" Foreground="{DynamicResource Primary}"/>
 
-                            <TextBlock Text="Акцентный" FontWeight="SemiBold" Foreground="{StaticResource Accent}" Margin="0,8,0,0"/>
-                            <TextBlock Text="Заголовок 1" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Accent}"/>
-                            <TextBlock Text="Заголовок 2" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
-                            <TextBlock Text="Заголовок 3" FontSize="14" FontWeight="Medium" Foreground="{StaticResource Accent}"/>
-                            <TextBlock Text="Обычный текст" Foreground="{StaticResource Accent}"/>
-                            <Label Content="Подпись (Label)" Foreground="{StaticResource Accent}"/>
+                            <TextBlock Text="Акцентный" FontWeight="SemiBold" Foreground="{DynamicResource Accent}" Margin="0,8,0,0"/>
+                            <TextBlock Text="Заголовок 1" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Accent}"/>
+                            <TextBlock Text="Заголовок 2" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource Accent}"/>
+                            <TextBlock Text="Заголовок 3" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource Accent}"/>
+                            <TextBlock Text="Обычный текст" Foreground="{DynamicResource Accent}"/>
+                            <Label Content="Подпись (Label)" Foreground="{DynamicResource Accent}"/>
 
-                            <TextBlock Text="Успех" FontWeight="SemiBold" Foreground="{StaticResource Success}" Margin="0,8,0,0"/>
-                            <TextBlock Text="Заголовок 1" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Success}"/>
-                            <TextBlock Text="Заголовок 2" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Success}"/>
-                            <TextBlock Text="Заголовок 3" FontSize="14" FontWeight="Medium" Foreground="{StaticResource Success}"/>
-                            <TextBlock Text="Обычный текст" Foreground="{StaticResource Success}"/>
-                            <Label Content="Подпись (Label)" Foreground="{StaticResource Success}"/>
+                            <TextBlock Text="Успех" FontWeight="SemiBold" Foreground="{DynamicResource Success}" Margin="0,8,0,0"/>
+                            <TextBlock Text="Заголовок 1" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Success}"/>
+                            <TextBlock Text="Заголовок 2" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource Success}"/>
+                            <TextBlock Text="Заголовок 3" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource Success}"/>
+                            <TextBlock Text="Обычный текст" Foreground="{DynamicResource Success}"/>
+                            <Label Content="Подпись (Label)" Foreground="{DynamicResource Success}"/>
 
-                            <TextBlock Text="Ошибка" FontWeight="SemiBold" Foreground="{StaticResource Error}" Margin="0,8,0,0"/>
-                            <TextBlock Text="Заголовок 1" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Error}"/>
-                            <TextBlock Text="Заголовок 2" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Error}"/>
-                            <TextBlock Text="Заголовок 3" FontSize="14" FontWeight="Medium" Foreground="{StaticResource Error}"/>
-                            <TextBlock Text="Обычный текст" Foreground="{StaticResource Error}"/>
-                            <Label Content="Подпись (Label)" Foreground="{StaticResource Error}"/>
+                            <TextBlock Text="Ошибка" FontWeight="SemiBold" Foreground="{DynamicResource Error}" Margin="0,8,0,0"/>
+                            <TextBlock Text="Заголовок 1" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Error}"/>
+                            <TextBlock Text="Заголовок 2" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource Error}"/>
+                            <TextBlock Text="Заголовок 3" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource Error}"/>
+                            <TextBlock Text="Обычный текст" Foreground="{DynamicResource Error}"/>
+                            <Label Content="Подпись (Label)" Foreground="{DynamicResource Error}"/>
 
-                            <TextBlock Text="Информация" FontWeight="SemiBold" Foreground="{StaticResource Info}" Margin="0,8,0,0"/>
-                            <TextBlock Text="Заголовок 1" FontSize="22" FontWeight="Bold" Foreground="{StaticResource Info}"/>
-                            <TextBlock Text="Заголовок 2" FontSize="17" FontWeight="SemiBold" Foreground="{StaticResource Info}"/>
-                            <TextBlock Text="Заголовок 3" FontSize="14" FontWeight="Medium" Foreground="{StaticResource Info}"/>
-                            <TextBlock Text="Обычный текст" Foreground="{StaticResource Info}"/>
-                            <Label Content="Подпись (Label)" Foreground="{StaticResource Info}"/>
+                            <TextBlock Text="Информация" FontWeight="SemiBold" Foreground="{DynamicResource Info}" Margin="0,8,0,0"/>
+                            <TextBlock Text="Заголовок 1" FontSize="22" FontWeight="Bold" Foreground="{DynamicResource Info}"/>
+                            <TextBlock Text="Заголовок 2" FontSize="17" FontWeight="SemiBold" Foreground="{DynamicResource Info}"/>
+                            <TextBlock Text="Заголовок 3" FontSize="14" FontWeight="Medium" Foreground="{DynamicResource Info}"/>
+                            <TextBlock Text="Обычный текст" Foreground="{DynamicResource Info}"/>
+                            <Label Content="Подпись (Label)" Foreground="{DynamicResource Info}"/>
                         </StackPanel>
                     </Expander>
 
@@ -411,7 +432,7 @@
                     <Expander Header="TreeView" Margin="0,4">
                         <StackPanel Margin="8">
                             <TextBlock Text="Основной" FontWeight="SemiBold"/>
-                            <TreeView Height="120" BorderBrush="{StaticResource Primary}" BorderThickness="2" Margin="0,0,0,8">
+                            <TreeView Height="120" BorderBrush="{DynamicResource Primary}" BorderThickness="2" Margin="0,0,0,8">
                                 <TreeViewItem Header="Корень" IsExpanded="True">
                                     <TreeViewItem Header="Ветка 1"/>
                                     <TreeViewItem Header="Ветка 2"/>
@@ -419,7 +440,7 @@
                             </TreeView>
 
                             <TextBlock Text="Акцентный" FontWeight="SemiBold"/>
-                            <TreeView Height="120" BorderBrush="{StaticResource Accent}" BorderThickness="2" Margin="0,0,0,8">
+                            <TreeView Height="120" BorderBrush="{DynamicResource Accent}" BorderThickness="2" Margin="0,0,0,8">
                                 <TreeViewItem Header="Корень" IsExpanded="True">
                                     <TreeViewItem Header="Ветка 1"/>
                                     <TreeViewItem Header="Ветка 2"/>
@@ -427,7 +448,7 @@
                             </TreeView>
 
                             <TextBlock Text="Успех" FontWeight="SemiBold"/>
-                            <TreeView Height="120" BorderBrush="{StaticResource Success}" BorderThickness="2" Margin="0,0,0,8">
+                            <TreeView Height="120" BorderBrush="{DynamicResource Success}" BorderThickness="2" Margin="0,0,0,8">
                                 <TreeViewItem Header="Корень" IsExpanded="True">
                                     <TreeViewItem Header="Ветка 1"/>
                                     <TreeViewItem Header="Ветка 2"/>
@@ -435,7 +456,7 @@
                             </TreeView>
 
                             <TextBlock Text="Ошибка" FontWeight="SemiBold"/>
-                            <TreeView Height="120" BorderBrush="{StaticResource Error}" BorderThickness="2" Margin="0,0,0,8">
+                            <TreeView Height="120" BorderBrush="{DynamicResource Error}" BorderThickness="2" Margin="0,0,0,8">
                                 <TreeViewItem Header="Корень" IsExpanded="True">
                                     <TreeViewItem Header="Ветка 1"/>
                                     <TreeViewItem Header="Ветка 2"/>
@@ -443,7 +464,7 @@
                             </TreeView>
 
                             <TextBlock Text="Информация" FontWeight="SemiBold"/>
-                            <TreeView Height="120" BorderBrush="{StaticResource Info}" BorderThickness="2">
+                            <TreeView Height="120" BorderBrush="{DynamicResource Info}" BorderThickness="2">
                                 <TreeViewItem Header="Корень" IsExpanded="True">
                                     <TreeViewItem Header="Ветка 1"/>
                                     <TreeViewItem Header="Ветка 2"/>
@@ -458,27 +479,27 @@
                             <TextBlock Text="Основной" FontWeight="SemiBold"/>
                             <DataGrid x:Name="SampleGrid1" Height="120" Margin="0,0,0,8"
                               AutoGenerateColumns="False" IsReadOnly="True"
-                              BorderBrush="{StaticResource Primary}" BorderThickness="2"/>
+                              BorderBrush="{DynamicResource Primary}" BorderThickness="2"/>
 
                             <TextBlock Text="Акцентный" FontWeight="SemiBold"/>
                             <DataGrid x:Name="SampleGrid2" Height="120" Margin="0,0,0,8"
                               AutoGenerateColumns="False" IsReadOnly="True"
-                              BorderBrush="{StaticResource Accent}" BorderThickness="2"/>
+                              BorderBrush="{DynamicResource Accent}" BorderThickness="2"/>
 
                             <TextBlock Text="Успех" FontWeight="SemiBold"/>
                             <DataGrid x:Name="SampleGrid3" Height="120" Margin="0,0,0,8"
                               AutoGenerateColumns="False" IsReadOnly="True"
-                              BorderBrush="{StaticResource Success}" BorderThickness="2"/>
+                              BorderBrush="{DynamicResource Success}" BorderThickness="2"/>
 
                             <TextBlock Text="Ошибка" FontWeight="SemiBold"/>
                             <DataGrid x:Name="SampleGrid4" Height="120" Margin="0,0,0,8"
                               AutoGenerateColumns="False" IsReadOnly="True"
-                              BorderBrush="{StaticResource Error}" BorderThickness="2"/>
+                              BorderBrush="{DynamicResource Error}" BorderThickness="2"/>
 
                             <TextBlock Text="Информация" FontWeight="SemiBold"/>
                             <DataGrid x:Name="SampleGrid5" Height="120"
                               AutoGenerateColumns="False" IsReadOnly="True"
-                              BorderBrush="{StaticResource Info}" BorderThickness="2"/>
+                              BorderBrush="{DynamicResource Info}" BorderThickness="2"/>
                         </StackPanel>
                     </Expander>
 
@@ -486,15 +507,15 @@
                     <Expander Header="ProgressBar" Margin="0,4">
                         <StackPanel Margin="8">
                             <TextBlock Text="Основной"/>
-                            <ProgressBar Height="20" Value="60" Foreground="{StaticResource Primary}" Margin="0,0,0,8"/>
+                            <ProgressBar Height="20" Value="60" Foreground="{DynamicResource Primary}" Margin="0,0,0,8"/>
                             <TextBlock Text="Акцентный"/>
-                            <ProgressBar Height="20" Value="60" Foreground="{StaticResource Accent}" Margin="0,0,0,8"/>
+                            <ProgressBar Height="20" Value="60" Foreground="{DynamicResource Accent}" Margin="0,0,0,8"/>
                             <TextBlock Text="Успех"/>
-                            <ProgressBar Height="20" Value="60" Foreground="{StaticResource Success}" Margin="0,0,0,8"/>
+                            <ProgressBar Height="20" Value="60" Foreground="{DynamicResource Success}" Margin="0,0,0,8"/>
                             <TextBlock Text="Ошибка"/>
-                            <ProgressBar Height="20" Value="60" Foreground="{StaticResource Error}" Margin="0,0,0,8"/>
+                            <ProgressBar Height="20" Value="60" Foreground="{DynamicResource Error}" Margin="0,0,0,8"/>
                             <TextBlock Text="Информация"/>
-                            <ProgressBar Height="20" Value="60" Foreground="{StaticResource Info}"/>
+                            <ProgressBar Height="20" Value="60" Foreground="{DynamicResource Info}"/>
                         </StackPanel>
                     </Expander>
 
@@ -503,23 +524,23 @@
                         <StackPanel Margin="8">
                             <TextBlock Text="Основной"/>
                             <Button Content="Наведи" ToolTip="Основная подсказка"
-                            Background="{StaticResource Primary}" Foreground="White" Width="120" Margin="0,0,0,8"/>
+                            Background="{DynamicResource Primary}" Foreground="White" Width="120" Margin="0,0,0,8"/>
 
                             <TextBlock Text="Акцентный"/>
                             <Button Content="Наведи" ToolTip="Акцентная подсказка"
-                            Background="{StaticResource Accent}" Width="120" Margin="0,0,0,8"/>
+                            Background="{DynamicResource Accent}" Width="120" Margin="0,0,0,8"/>
 
                             <TextBlock Text="Успех"/>
                             <Button Content="Наведи" ToolTip="Подсказка успеха"
-                            Background="{StaticResource Success}" Foreground="White" Width="120" Margin="0,0,0,8"/>
+                            Background="{DynamicResource Success}" Foreground="White" Width="120" Margin="0,0,0,8"/>
 
                             <TextBlock Text="Ошибка"/>
                             <Button Content="Наведи" ToolTip="Подсказка ошибки"
-                            Background="{StaticResource Error}" Foreground="White" Width="120" Margin="0,0,0,8"/>
+                            Background="{DynamicResource Error}" Foreground="White" Width="120" Margin="0,0,0,8"/>
 
                             <TextBlock Text="Информация"/>
                             <Button Content="Наведи" ToolTip="Информационная подсказка"
-                            Background="{StaticResource Info}" Foreground="White" Width="120"/>
+                            Background="{DynamicResource Info}" Foreground="White" Width="120"/>
                         </StackPanel>
                     </Expander>
 
@@ -527,7 +548,7 @@
                     <Expander Header="Меню и контекстное меню" Margin="0,4">
                         <StackPanel Margin="8">
                             <TextBlock Text="Основной" FontWeight="SemiBold"/>
-                            <Menu Background="{StaticResource Primary}" Foreground="White" Margin="0,0,0,8">
+                            <Menu Background="{DynamicResource Primary}" Foreground="White" Margin="0,0,0,8">
                                 <MenuItem Header="Файл" Foreground="White">
                                     <MenuItem Header="Создать"/>
                                     <MenuItem Header="Открыть"/>
@@ -536,7 +557,7 @@
                             </Menu>
 
                             <TextBlock Text="Акцентный" FontWeight="SemiBold"/>
-                            <Menu Background="{StaticResource Accent}" Margin="0,0,0,8">
+                            <Menu Background="{DynamicResource Accent}" Margin="0,0,0,8">
                                 <MenuItem Header="Файл">
                                     <MenuItem Header="Создать"/>
                                     <MenuItem Header="Открыть"/>
@@ -545,7 +566,7 @@
                             </Menu>
 
                             <TextBlock Text="Успех" FontWeight="SemiBold"/>
-                            <Menu Background="{StaticResource Success}" Foreground="White" Margin="0,0,0,8">
+                            <Menu Background="{DynamicResource Success}" Foreground="White" Margin="0,0,0,8">
                                 <MenuItem Header="Файл" Foreground="White">
                                     <MenuItem Header="Создать"/>
                                     <MenuItem Header="Открыть"/>
@@ -554,7 +575,7 @@
                             </Menu>
 
                             <TextBlock Text="Ошибка" FontWeight="SemiBold"/>
-                            <Menu Background="{StaticResource Error}" Foreground="White" Margin="0,0,0,8">
+                            <Menu Background="{DynamicResource Error}" Foreground="White" Margin="0,0,0,8">
                                 <MenuItem Header="Файл" Foreground="White">
                                     <MenuItem Header="Создать"/>
                                     <MenuItem Header="Открыть"/>
@@ -563,7 +584,7 @@
                             </Menu>
 
                             <TextBlock Text="Информация" FontWeight="SemiBold"/>
-                            <Menu Background="{StaticResource Info}" Foreground="White" Margin="0,0,0,8">
+                            <Menu Background="{DynamicResource Info}" Foreground="White" Margin="0,0,0,8">
                                 <MenuItem Header="Файл" Foreground="White">
                                     <MenuItem Header="Создать"/>
                                     <MenuItem Header="Открыть"/>
@@ -573,7 +594,7 @@
 
                             <!-- Контекстное меню (по одному примеру) -->
                             <TextBlock Text="Контекстное меню (ПКМ по области):" Margin="0,8,0,4"/>
-                            <Border BorderBrush="{StaticResource Primary}" BorderThickness="2" Height="60">
+                            <Border BorderBrush="{DynamicResource Primary}" BorderThickness="2" Height="60">
                                 <Border.ContextMenu>
                                     <ContextMenu>
                                         <MenuItem Header="Пункт 1"/>
@@ -591,35 +612,35 @@
             </ScrollViewer>
         </TabItem>
         <!-- ВКЛАДКА 4: КОНТЕЙНЕРЫ КОМПОНОВКИ-->
-        <TabItem Header="Контейнеры компоновки">
+        <TabItem Header="Контейнеры компоновки" Foreground="Black">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel Margin="16">
+                <StackPanel Margin="16" Background="{DynamicResource AppBackground}">
 
-                    <TextBlock Text="StackPanel (вертикальный)" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="StackPanel (вертикальный)" Style="{DynamicResource HeaderText}"/>
                     <StackPanel Margin="0,4,0,12">
-                        <Border Background="{StaticResource Primary}" Height="30" Margin="2"/>
-                        <Border Background="{StaticResource Accent}"  Height="30" Margin="2"/>
-                        <Border Background="{StaticResource Info}"    Height="30" Margin="2"/>
+                        <Border Background="{DynamicResource Primary}" Height="30" Margin="2"/>
+                        <Border Background="{DynamicResource Accent}"  Height="30" Margin="2"/>
+                        <Border Background="{DynamicResource Info}"    Height="30" Margin="2"/>
                     </StackPanel>
 
-                    <TextBlock Text="StackPanel (горизонтальный)" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="StackPanel (горизонтальный)" Style="{DynamicResource HeaderText}"/>
                     <StackPanel Orientation="Horizontal" Margin="0,4,0,12">
-                        <Border Background="{StaticResource Primary}" Width="80" Height="40" Margin="2"/>
-                        <Border Background="{StaticResource Accent}"  Width="80" Height="40" Margin="2"/>
-                        <Border Background="{StaticResource Info}"    Width="80" Height="40" Margin="2"/>
+                        <Border Background="{DynamicResource Primary}" Width="80" Height="40" Margin="2"/>
+                        <Border Background="{DynamicResource Accent}"  Width="80" Height="40" Margin="2"/>
+                        <Border Background="{DynamicResource Info}"    Width="80" Height="40" Margin="2"/>
                     </StackPanel>
 
-                    <TextBlock Text="WrapPanel" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="WrapPanel" Style="{DynamicResource HeaderText}"/>
                     <WrapPanel Margin="0,4,0,12">
-                        <Border Background="{StaticResource Primary}" Width="100" Height="40" Margin="2"/>
-                        <Border Background="{StaticResource Accent}"  Width="100" Height="40" Margin="2"/>
-                        <Border Background="{StaticResource Success}" Width="100" Height="40" Margin="2"/>
-                        <Border Background="{StaticResource Error}"   Width="100" Height="40" Margin="2"/>
-                        <Border Background="{StaticResource Info}"    Width="100" Height="40" Margin="2"/>
-                        <Border Background="{StaticResource Primary}" Width="100" Height="40" Margin="2"/>
+                        <Border Background="{DynamicResource Primary}" Width="100" Height="40" Margin="2"/>
+                        <Border Background="{DynamicResource Accent}"  Width="100" Height="40" Margin="2"/>
+                        <Border Background="{DynamicResource Success}" Width="100" Height="40" Margin="2"/>
+                        <Border Background="{DynamicResource Error}"   Width="100" Height="40" Margin="2"/>
+                        <Border Background="{DynamicResource Info}"    Width="100" Height="40" Margin="2"/>
+                        <Border Background="{DynamicResource Primary}" Width="100" Height="40" Margin="2"/>
                     </WrapPanel>
 
-                    <TextBlock Text="Grid (2×2)" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="Grid (2×2)" Style="{DynamicResource HeaderText}"/>
                     <Grid Margin="0,4,0,12" Height="120">
                         <Grid.RowDefinitions>
                             <RowDefinition/>
@@ -629,32 +650,32 @@
                             <ColumnDefinition/>
                             <ColumnDefinition/>
                         </Grid.ColumnDefinitions>
-                        <Border Grid.Row="0" Grid.Column="0" Background="{StaticResource Primary}" Margin="2"/>
-                        <Border Grid.Row="0" Grid.Column="1" Background="{StaticResource Accent}"  Margin="2"/>
-                        <Border Grid.Row="1" Grid.Column="0" Background="{StaticResource Info}"    Margin="2"/>
-                        <Border Grid.Row="1" Grid.Column="1" Background="{StaticResource Error}"   Margin="2"/>
+                        <Border Grid.Row="0" Grid.Column="0" Background="{DynamicResource Primary}" Margin="2"/>
+                        <Border Grid.Row="0" Grid.Column="1" Background="{DynamicResource Accent}"  Margin="2"/>
+                        <Border Grid.Row="1" Grid.Column="0" Background="{DynamicResource Info}"    Margin="2"/>
+                        <Border Grid.Row="1" Grid.Column="1" Background="{DynamicResource Error}"   Margin="2"/>
                     </Grid>
 
-                    <TextBlock Text="UniformGrid (3 колонки)" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="UniformGrid (3 колонки)" Style="{DynamicResource HeaderText}"/>
                     <UniformGrid Columns="3" Height="60" Margin="0,4,0,12">
-                        <Border Background="{StaticResource Primary}" Margin="2"/>
-                        <Border Background="{StaticResource Accent}"  Margin="2"/>
-                        <Border Background="{StaticResource Success}" Margin="2"/>
+                        <Border Background="{DynamicResource Primary}" Margin="2"/>
+                        <Border Background="{DynamicResource Accent}"  Margin="2"/>
+                        <Border Background="{DynamicResource Success}" Margin="2"/>
                     </UniformGrid>
 
-                    <TextBlock Text="DockPanel" Style="{StaticResource HeaderText}"/>
+                    <TextBlock Text="DockPanel" Style="{DynamicResource HeaderText}"/>
                     <DockPanel Height="80" Margin="0,4,0,12">
-                        <Border DockPanel.Dock="Left"  Background="{StaticResource Primary}" Width="80"/>
-                        <Border DockPanel.Dock="Right" Background="{StaticResource Accent}"  Width="80"/>
-                        <Border Background="{StaticResource Info}"/>
+                        <Border DockPanel.Dock="Left"  Background="{DynamicResource Primary}" Width="80"/>
+                        <Border DockPanel.Dock="Right" Background="{DynamicResource Accent}"  Width="80"/>
+                        <Border Background="{DynamicResource Info}"/>
                     </DockPanel>
 
                 </StackPanel>
             </ScrollViewer>
         </TabItem>
         <!-- ВКЛАДКА 5: ТАБЛИЦЫ (CRUD) -->
-        <TabItem Header="Таблицы (CRUD)">
-            <Grid Margin="16">
+        <TabItem Header="Таблицы (CRUD)" Foreground="Black">
+            <Grid Margin="16" Background="{DynamicResource AppBackground}">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="Auto"/>
                     <!-- Панель инструментов -->
@@ -663,11 +684,10 @@
 
                 <!-- Панель инструментов (ToolBar) -->
                 <ToolBar Grid.Row="0" Margin="0,0,0,10">
-                    <Button Content="Добавить" Command="{Binding AddCommand}"/>
-                    <Button Content="Удалить" Command="{Binding DeleteCommand}"/>
-                    <Separator/>
-                    <Button Content="Копировать" Command="{Binding CopyCommand}"/>
-                    <Button Content="Вставить" Command="{Binding PasteCommand}"/>
+                    <Button Content="Добавить" Command="{Binding AddCommand}" Foreground="Black"/>
+                    <Button Content="Удалить" Command="{Binding DeleteCommand}" Foreground="Black"/>
+                    <Button Content="Копировать" Command="{Binding CopyCommand}" Foreground="Black"/>
+                    <Button Content="Вставить" Command="{Binding PasteCommand}" Foreground="Black"/>
                 </ToolBar>
 
                 <!-- Две таблицы -->
@@ -710,9 +730,9 @@
             </Grid>
         </TabItem>
         <!-- ВКЛАДКА 6: ТИПЫ ПРИВЯЗОК -->
-        <TabItem Header="Типы привязок">
+        <TabItem Header="Типы привязок" Foreground="Black">
             <ScrollViewer VerticalScrollBarVisibility="Auto">
-                <StackPanel Margin="16">
+                <StackPanel Margin="16" Background="{DynamicResource AppBackground}">
                     <TextBlock Text="Демонстрация работы привязок (Binding)" FontSize="22" FontWeight="Bold" Margin="0,0,0,16"/>
 
                     <!-- 1. TwoWay (Двусторонняя привязка) -->
@@ -721,7 +741,7 @@
                             <TextBlock Text="Режим: Mode=TwoWay. Изменение в TextBox сразу обновляет ViewModel и другие элементы."/>
                             <!-- Привязка с UpdateSourceTrigger=PropertyChanged обновляет данные при каждом нажатии клавиши -->
                             <TextBox Text="{Binding DemoText, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
-                            <TextBlock Text="{Binding DemoText, StringFormat='Текст из ViewModel: {0}'}" Foreground="{StaticResource Primary}"/>
+                            <TextBlock Text="{Binding DemoText, StringFormat='Текст из ViewModel: {0}'}" Foreground="{DynamicResource Primary}"/>
                         </StackPanel>
                     </GroupBox>
 
@@ -730,7 +750,7 @@
                         <StackPanel>
                             <TextBlock Text="Режим: Mode=OneWay. Источник (ViewModel) обновляет UI, но изменение в UI (если бы было) не влияет на источник."/>
                             <!-- TextBlock не редактируется, поэтому OneWay идеально подходит -->
-                            <TextBlock Text="{Binding DemoText, Mode=OneWay, StringFormat='Этот текст всегда повторяет верхний: {0}'}" Foreground="{StaticResource Success}" Margin="0,8,0,0"/>
+                            <TextBlock Text="{Binding DemoText, Mode=OneWay, StringFormat='Этот текст всегда повторяет верхний: {0}'}" Foreground="{DynamicResource Success}" Margin="0,8,0,0"/>
                         </StackPanel>
                     </GroupBox>
 
@@ -738,7 +758,7 @@
                     <GroupBox Header="3. OneTime (Однократная привязка)" Margin="0,0,0,16" Padding="10">
                         <StackPanel>
                             <TextBlock Text="Режим: Mode=OneTime. Значение берется из ViewModel один раз при запуске и больше не обновляется."/>
-                            <TextBlock Text="{Binding OneTimeText, Mode=OneTime, StringFormat='Зафиксированное значение: {0}'}" Foreground="{StaticResource Error}" Margin="0,8,0,0"/>
+                            <TextBlock Text="{Binding OneTimeText, Mode=OneTime, StringFormat='Зафиксированное значение: {0}'}" Foreground="{DynamicResource Error}" Margin="0,8,0,0"/>
                         </StackPanel>
                     </GroupBox>
 
@@ -756,7 +776,7 @@
                         <StackPanel>
                             <TextBlock Text="Привязываемся к свойству ActualWidth самого TextBlock."/>
                             <TextBlock x:Name="SelfText" 
-                                HorizontalAlignment="Stretch" Background="{StaticResource Accent}" Padding="5" Foreground="Black"
+                                HorizontalAlignment="Stretch" Background="{DynamicResource Accent}" Padding="5" Foreground="Black"
                                 Text="{Binding RelativeSource={RelativeSource Self}, Path=ActualWidth, StringFormat='Моя ширина: {0:F0} пикселей'}"/>
                         </StackPanel>
                     </GroupBox>

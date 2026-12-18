@@ -6,5 +6,9 @@
     <SolidColorBrush x:Key="Success" Color="#4CAF50"/>
     <SolidColorBrush x:Key="Error"   Color="#F44336"/>
     <SolidColorBrush x:Key="Info"    Color="#2196F3"/>
+    
+    <!-- Цвета фона/текста -->
+    <SolidColorBrush x:Key="AppBackground" Color="White"/>
+    <SolidColorBrush x:Key="AppForeground" Color="Black"/>
 
 </ResourceDictionary>

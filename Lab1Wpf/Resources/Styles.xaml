@@ -5,7 +5,7 @@
     <Style TargetType="Button">
         <Setter Property="Margin" Value="4"/>
         <Setter Property="Padding" Value="10,5"/>
-        <Setter Property="Background" Value="{StaticResource Primary}"/>
+        <Setter Property="Background" Value="{DynamicResource Primary}"/>
         <Setter Property="Foreground" Value="White"/>
         <Setter Property="BorderThickness" Value="0"/>
     </Style>
@@ -16,5 +16,40 @@
         <Setter Property="FontWeight" Value="SemiBold"/>
         <Setter Property="Margin" Value="0,10,0,6"/>
     </Style>
+    <!-- Текст внутри DataGrid -->
+    <Style TargetType="DataGrid">
+        <Setter Property="Foreground" Value="{DynamicResource AppForeground}"/>
+        <Setter Property="Background" Value="{DynamicResource AppBackground}"/>
+    </Style>
+    
+    <Style TargetType="TabItem">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
 
+    <Style TargetType="GroupBox">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+
+    <Style TargetType="DataGridCell">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+    <Style TargetType="DataGridColumnHeader">
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Background" Value="White"/>
+    </Style>
+    
+    <Style TargetType="ComboBox">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="Background" Value="White"/>
+    </Style>
+    <Style TargetType="ListBoxItem">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+    
+    <Style TargetType="TreeViewItem">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
 </ResourceDictionary>
